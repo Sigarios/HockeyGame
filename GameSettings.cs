@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HockeyGame2
+﻿namespace HockeyGame2
 {
-    internal class GameSettings
+    public static class GameSettings
     {
+        public static readonly int MatchDuration = 10800;
+        public static readonly float BaseSpeed = 5.5f;
+        public static readonly float FrictionCoef = 0.975f;
     }
 }

@@ -4,7 +4,7 @@ using HockeyGame2.Forms;
 
 namespace HockeyGame2
 {
-    static class Program
+    internal static class Program
     {
         [STAThread]
         static void Main()

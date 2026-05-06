@@ -6,72 +6,82 @@ namespace HockeyGame2.Forms
 {
     public partial class GameForm : Form
     {
-        private float playerX, playerY;
-        private const float playerRadius = 15;
-        private const float playerSpeed = 5;
-        private Rectangle rinkBounds;
-        private Timer gameTimer;
+        private Controller gameCtrl;
+        private Timer loopTimer;
+        private Rectangle pitch;
+        private Rectangle gateLeft;
+        private Rectangle gateRight;
+        private bool btnW, btnA, btnS, btnD;
 
         public GameForm()
         {
-            InitializeComponent(); 
-            this.DoubleBuffered = true;
-            this.KeyPreview = true;
-            this.Paint += GameForm_Paint;
-            this.KeyDown += GameForm_KeyDown;
+            InitializeComponent();
+            DoubleBuffered = true;
+            KeyPreview = true;
 
-            int rinkLeft = 50;
-            int rinkTop = 50;
-            int rinkWidth = 700;
-            int rinkHeight = 400;
-            rinkBounds = new Rectangle(rinkLeft, rinkTop, rinkWidth, rinkHeight);
+            pitch = new Rectangle(50, 50, 700, 400);
+            gateLeft = new Rectangle(40, 210, 10, 80);
+            gateRight = new Rectangle(750, 210, 10, 80);
 
-            playerX = rinkBounds.Left + rinkBounds.Width / 2;
-            playerY = rinkBounds.Top + rinkBounds.Height / 2;
+            gameCtrl = new Controller(pitch, gateLeft, gateRight);
 
-            gameTimer = new Timer();
-            gameTimer.Interval = 16;
-            gameTimer.Tick += GameTimer_Tick;
-            gameTimer.Start();
+            loopTimer = new Timer { Interval = 16 };
+            loopTimer.Tick += (s, e) => { gameCtrl.ProcessFrame(btnW, btnA, btnS, btnD); Invalidate(); };
+            loopTimer.Start();
 
-            this.Size = new Size(800, 500);
-            this.Text = "Hockey Game - Match";
+            KeyDown += OnPress;
+            KeyUp += OnRelease;
+            Paint += OnRender;
+            ClientSize = new Size(800, 500);
+            Text = "Ice Arena";
         }
 
-        private void GameTimer_Tick(object sender, EventArgs e)
+        private void OnPress(object s, KeyEventArgs e)
         {
-            Invalidate();
+            if (e.KeyCode == Keys.W || e.KeyCode == Keys.Up) btnW = true;
+            if (e.KeyCode == Keys.A || e.KeyCode == Keys.Left) btnA = true;
+            if (e.KeyCode == Keys.S || e.KeyCode == Keys.Down) btnS = true;
+            if (e.KeyCode == Keys.D || e.KeyCode == Keys.Right) btnD = true;
+            if (e.KeyCode == Keys.Space)
+            {
+                gameCtrl.ExecutePass(btnW, btnA, btnS, btnD);
+            }
         }
 
-        private void GameForm_KeyDown(object sender, KeyEventArgs e)
+        private void OnRelease(object s, KeyEventArgs e)
         {
-            float moveX = 0, moveY = 0;
-            if (e.KeyCode == Keys.Left || e.KeyCode == Keys.A) moveX = -playerSpeed;
-            if (e.KeyCode == Keys.Right || e.KeyCode == Keys.D) moveX = playerSpeed;
-            if (e.KeyCode == Keys.Up || e.KeyCode == Keys.W) moveY = -playerSpeed;
-            if (e.KeyCode == Keys.Down || e.KeyCode == Keys.S) moveY = playerSpeed;
-
-            float newX = playerX + moveX;
-            float newY = playerY + moveY;
-            if (newX - playerRadius >= rinkBounds.Left && newX + playerRadius <= rinkBounds.Right)
-                playerX = newX;
-            if (newY - playerRadius >= rinkBounds.Top && newY + playerRadius <= rinkBounds.Bottom)
-                playerY = newY;
+            if (e.KeyCode == Keys.W || e.KeyCode == Keys.Up) btnW = false;
+            if (e.KeyCode == Keys.A || e.KeyCode == Keys.Left) btnA = false;
+            if (e.KeyCode == Keys.S || e.KeyCode == Keys.Down) btnS = false;
+            if (e.KeyCode == Keys.D || e.KeyCode == Keys.Right) btnD = false;
         }
 
-        private void GameForm_Paint(object sender, PaintEventArgs e)
+        private void OnRender(object s, PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            g.FillRectangle(Brushes.LightBlue, rinkBounds);
-            g.DrawRectangle(Pens.Black, rinkBounds);
+            var gfx = e.Graphics;
+            gfx.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            int centerX = rinkBounds.Left + rinkBounds.Width / 2;
-            int centerY = rinkBounds.Top + rinkBounds.Height / 2;
-            g.DrawEllipse(Pens.Black, centerX - 50, centerY - 50, 100, 100);
+            gfx.FillRectangle(Brushes.WhiteSmoke, pitch);
+            gfx.DrawRectangle(Pens.DarkBlue, pitch);
+            gfx.FillRectangle(Brushes.DarkGray, gateLeft);
+            gfx.DrawRectangle(Pens.Black, gateLeft);
+            gfx.FillRectangle(Brushes.DarkGray, gateRight);
+            gfx.DrawRectangle(Pens.Black, gateRight);
 
-            g.FillEllipse(Brushes.Red, playerX - playerRadius, playerY - playerRadius, playerRadius * 2, playerRadius * 2);
-            g.DrawEllipse(Pens.Black, playerX - playerRadius, playerY - playerRadius, playerRadius * 2, playerRadius * 2);
+            foreach (var athlete in gameCtrl.Roster)
+            {
+                using (var br = new SolidBrush(athlete.Color))
+                    gfx.FillEllipse(br, athlete.X - athlete.Radius, athlete.Y - athlete.Radius, athlete.Radius * 2, athlete.Radius * 2);
+
+                if (athlete.IsUserControlled)
+                    gfx.DrawEllipse(Pens.Orange, athlete.X - athlete.Radius - 3, athlete.Y - athlete.Radius - 3, athlete.Radius * 2 + 6, athlete.Radius * 2 + 6);
+            }
+
+            var item = gameCtrl.GamePuck;
+            gfx.FillEllipse(Brushes.Black, item.X - item.Radius, item.Y - item.Radius, item.Radius * 2, item.Radius * 2);
+
+            int sec = gameCtrl.TicksRemaining / 60;
+            gfx.DrawString($"Home: {gameCtrl.ScoreUser} - Away: {gameCtrl.ScoreAI}   Clock: {sec / 60:D2}:{sec % 60:D2}", new Font("Consolas", 14, FontStyle.Bold), Brushes.Black, 250, 10);
         }
     }
 }

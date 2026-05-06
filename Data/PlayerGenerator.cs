@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
+using HockeyGame2.Models;
 
 namespace HockeyGame2.Data
 {
-    internal class PlayerGenerator
+    public static class PlayerGenerator
     {
+        public static Player BuildAthlete(Color uniform)
+        {
+            return new Player { Radius = 16, Speed = 5.0f, Color = uniform };
+        }
     }
 }

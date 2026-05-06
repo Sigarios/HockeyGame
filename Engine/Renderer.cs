@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace HockeyGame2.Engine
 {
-    internal class Renderer
+    public class Renderer
     {
+        public void RenderFrame(Graphics surface)
+        {
+        }
     }
 }

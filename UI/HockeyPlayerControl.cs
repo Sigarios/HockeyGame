@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HockeyGame2.UI
+﻿namespace HockeyGame2.UI
 {
-    internal class HockeyPlayerControl
+    public class HockeyPlayerControl
     {
+        public string DisplayName { get; set; }
     }
 }

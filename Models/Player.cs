@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace HockeyGame2.Models
 {
-    internal class Player
+    public class Player
     {
+        public float X { get; set; }
+        public float Y { get; set; }
+        public float Radius { get; set; }
+        public float Speed { get; set; }
+        public Color Color { get; set; }
+        public bool IsUserControlled { get; set; }
+        public bool HasPuck { get; set; }
     }
 }

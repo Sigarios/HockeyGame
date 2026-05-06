@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HockeyGame2.Engine
+﻿namespace HockeyGame2.Engine
 {
-    internal class InputHandler
+    public class InputHandler
     {
+        public bool KeyPressed { get; set; }
     }
 }

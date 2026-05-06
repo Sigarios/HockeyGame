@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HockeyGame2.Data
+﻿namespace HockeyGame2.Data
 {
-    internal class TeamManagementForm
+    public class TeamManagementForm
     {
+        public bool IsVisible { get; set; }
     }
 }

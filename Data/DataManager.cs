@@ -1,12 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using HockeyGame2.Models;
 
 namespace HockeyGame2.Data
 {
-    internal class DataManager
+    public class DataManager
     {
+        public List<Team> RetrieveTeams()
+        {
+            return new List<Team>();
+        }
+
+        public void StoreTeams(List<Team> targetTeams)
+        {
+        }
     }
 }

@@ -62,6 +62,7 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Controller.cs" />
     <Compile Include="Forms\Gameform.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -76,6 +77,7 @@
     </Compile>
     <Compile Include="GameSettings.cs" />
     <Compile Include="Interfaces\ICollidable.cs" />
+    <Compile Include="Interfaces\IDrawable.cs" />
     <Compile Include="Interfaces\IGameObject.cs" />
     <Compile Include="Models\Goal.cs" />
     <Compile Include="Models\Player.cs" />
@@ -108,7 +110,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Interfaces\IDrawable.cs\" />
     <Folder Include="Resources\Fonts\" />
     <Folder Include="Resources\Images\" />
     <Folder Include="Resources\Sounds\" />

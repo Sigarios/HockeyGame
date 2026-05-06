@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HockeyGame2.UI
+﻿namespace HockeyGame2.UI
 {
-    internal class ScoreBoard
+    public class ScoreBoard
     {
+        public int CurrentHome { get; set; }
+        public int CurrentAway { get; set; }
     }
 }
